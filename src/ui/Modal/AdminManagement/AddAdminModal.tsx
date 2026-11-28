@@ -29,13 +29,13 @@ const AddAdminModal: React.FC<Props> = ({ open, onCancel }) => {
 
   const onSubmit = async (values: any) => {
     const payload: any = {
-      name: values.name,
-      email: values.email,
-      password: values.password,
-      allowedRoutes: values.allowedRoutes ?? [],
+      name: values?.name,
+      email: values?.email,
+      password: values?.password,
+      allowedRoutes: values?.allowedRoutes ?? [],
     };
-    if (values.phone) payload.phone = values.phone;
-    if (values.address) payload.address = values.address;
+    if (values?.phone) payload.phone = values?.phone;
+    if (values?.address) payload.address = values?.address;
 
     const res = await tryCatchWrapper(
       addAdmin,

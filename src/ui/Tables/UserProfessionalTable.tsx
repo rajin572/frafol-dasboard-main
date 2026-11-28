@@ -47,7 +47,7 @@ const UserProfessionalTable: React.FC<UserProfessionalTableProps> = ({
       key: "name",
       render: (text: string, record: IUser) => (
         <span>
-          {text} {record.sureName}
+          {text} {record?.sureName}
         </span>
       ),
     },
@@ -57,12 +57,12 @@ const UserProfessionalTable: React.FC<UserProfessionalTableProps> = ({
       key: "hasActiveSubscription",
       render: (_: string, record: IUser) => (
         <span>
-          {record.hasActiveSubscription ?
+          {record?.hasActiveSubscription ?
             <div className="flex items-center gap-2">
               <div className="p-1 rounded-full bg-secondary-color">
                 <img src={AllImages.batch} alt="" className="w-4 h-4" />
               </div>
-              <p>{formatDate(record.subscriptionExpiryDate || "")}</p>
+              <p>{formatDate(record?.subscriptionExpiryDate || "")}</p>
             </div> : "-"}
         </span>
       ),
@@ -149,7 +149,7 @@ const UserProfessionalTable: React.FC<UserProfessionalTableProps> = ({
           </Tooltip>
 
           {/* Block User Tooltip */}
-          {record.isBlocked ? (
+          {record?.isBlocked ? (
             <Tooltip placement="left" title="Unblock this User">
               <button
                 className="!p-0 !bg-transparent !border-none !text-base-color cursor-pointer"

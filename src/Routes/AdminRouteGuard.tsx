@@ -17,7 +17,7 @@ const AdminRouteGuard: React.FC<Props> = ({ children }) => {
   if (!userData) return <Navigate to="/sign-in" replace />;
 
   // super-admin has full access
-  if (userData.role === "super-admin") return <>{children}</>;
+  if (userData?.role === "super-admin") return <>{children}</>;
 
   const currentPath = location.pathname.replace(/^\/admin\//, "");
 
@@ -26,7 +26,7 @@ const AdminRouteGuard: React.FC<Props> = ({ children }) => {
     return <>{children}</>;
   }
 
-  if (userData.role === "admin") {
+  if (userData?.role === "admin") {
     const allowedRoutes = userData?.allowedRoutes ?? [];
 
     // "all" in routes[] means full access

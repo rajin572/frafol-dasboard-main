@@ -23,7 +23,7 @@ const AdminEditTownModal: React.FC<AdminEditTownModalProps> = ({
     useEffect(() => {
         if (currentRecord) {
             form.setFieldsValue({
-                name: currentRecord.name,
+                name: currentRecord?.name,
             });
         }
     }, [currentRecord, form]);

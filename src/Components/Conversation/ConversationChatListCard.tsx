@@ -57,7 +57,7 @@ const ConversationChatListCard = ({
                       ? `${conversation?.users?.[0]?.petName.slice(0, 10)}...`
                       : conversation?.users?.[0]?.petName} */}
                     {conversation?.chat?.users?.[0]?.name?.length > 15
-                      ? `${conversation?.chat?.users?.[0]?.name.slice(
+                      ? `${conversation?.chat?.users?.[0]?.name?.slice(
                         0,
                         15
                       )}...`
@@ -72,7 +72,7 @@ const ConversationChatListCard = ({
             <div className="flex justify-between items-center w-full">
               <div className="text-sm">
                 {conversation?.lastMessage
-                  ? `${conversation?.lastMessage.slice(0, 10)}...`
+                  ? `${conversation?.lastMessage?.slice(0, 10)}...`
                   : ""}
               </div>
               <div className="text-xs">

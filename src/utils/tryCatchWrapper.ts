@@ -12,7 +12,7 @@ const tryCatchWrapper = async (
   try {
     // Call the async function
     let req;
-    if (reqData.body && reqData?.params) {
+    if (reqData?.body && reqData?.params) {
       req = { body: reqData.body, params: reqData.params };
     } else if (reqData?.body) {
       req = { body: reqData.body };
@@ -20,12 +20,12 @@ const tryCatchWrapper = async (
       req = { params: reqData.params };
     }
 
-    const res = await asyncFunction(req).unwrap();
+    const res = await asyncFunction(req)?.unwrap();
 
-    if (res.status === "Error") {
-      throw new Error(res.message);
+    if (res?.status === "Error") {
+      throw new Error(res?.message);
     } else {
-      toast.success(res.message, {
+      toast.success(res?.message, {
         id: toastId,
         duration: 2000,
       });

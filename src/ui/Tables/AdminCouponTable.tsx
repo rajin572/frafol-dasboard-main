@@ -60,7 +60,7 @@ const AdminCouponTable: React.FC<AdminCouponTableProps> = ({
       title: "Usage",
       key: "usage",
       render: (_: any, record: any) => (
-        <span>{`${record.usedCount}/${record.limit}`}</span>
+        <span>{`${record?.usedCount}/${record?.limit}`}</span>
       ),
     },
     {
@@ -68,11 +68,11 @@ const AdminCouponTable: React.FC<AdminCouponTableProps> = ({
       key: "status",
       render: (_: any, record: any) => {
         const isExpired =
-          new Date(record.expiryDate).getTime() < new Date().getTime();
+          new Date(record?.expiryDate).getTime() < new Date().getTime();
 
         const status = isExpired
           ? "Expired"
-          : record.isActive
+          : record?.isActive
           ? "Active"
           : "Inactive";
 

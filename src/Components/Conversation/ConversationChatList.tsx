@@ -44,8 +44,8 @@ const ConversationChatList = ({ userData, onlineUsers }: any) => {
 
     // Find if this conversation already exists
     setChatList((prevChatList: IConversation[]) => {
-      const existingIndex = prevChatList.findIndex(
-        (item) => item.chat._id === chatId
+      const existingIndex = prevChatList?.findIndex(
+        (item) => item?.chat?._id === chatId
       );
 
       if (existingIndex !== -1) {
@@ -55,7 +55,7 @@ const ConversationChatList = ({ userData, onlineUsers }: any) => {
           lastMessage: text,
           lastMessageSender: sender?._id,
           lastMessageCreatedAt: time,
-          unreadMessageCount: (prevChatList[existingIndex].unreadMessageCount || 0) + 1,
+          unreadMessageCount: (prevChatList[existingIndex]?.unreadMessageCount || 0) + 1,
         };
         return [updated, ...prevChatList.filter((_, index) => index !== existingIndex)];
       } else {
@@ -87,8 +87,8 @@ const ConversationChatList = ({ userData, onlineUsers }: any) => {
       return;
     }
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
     const onNewMessage = (message: any) => {
       handleNewMessage(message);
@@ -97,14 +97,14 @@ const ConversationChatList = ({ userData, onlineUsers }: any) => {
       dispatch(setOnlineUsers(online));
     };
 
-    socket.on(`newMessage`, onNewMessage);
-    socket.on("onlineUser", onOnlineUser);
+    socket?.on(`newMessage`, onNewMessage);
+    socket?.on("onlineUser", onOnlineUser);
 
     // Remove exactly the handlers added above. The old cleanup passed brand-new functions to
     // `off`, which removes nothing, so every re-run stacked another set of listeners.
     return () => {
-      socket.off("onlineUser", onOnlineUser);
-      socket.off("newMessage", onNewMessage);
+      socket?.off("onlineUser", onOnlineUser);
+      socket?.off("newMessage", onNewMessage);
     };
   }, [dispatch, handleNewMessage, socket, userData?.userId]);
 

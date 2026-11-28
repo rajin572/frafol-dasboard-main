@@ -28,11 +28,11 @@ const EditAdminModal: React.FC<Props> = ({ open, onCancel, record }) => {
   useEffect(() => {
     if (record && open) {
       form.setFieldsValue({
-        name: record.name,
-        email: record.email,
-        phone: record.phone ?? "",
-        address: record.address ?? "",
-        allowedRoutes: record.allowedRoutes ?? [],
+        name: record?.name,
+        email: record?.email,
+        phone: record?.phone ?? "",
+        address: record?.address ?? "",
+        allowedRoutes: record?.allowedRoutes ?? [],
       });
     }
   }, [record, open, form]);
@@ -49,17 +49,17 @@ const EditAdminModal: React.FC<Props> = ({ open, onCancel, record }) => {
     if (!record) return;
 
     const payload: any = {
-      name: values.name,
-      email: values.email,
-      allowedRoutes: values.allowedRoutes ?? [],
+      name: values?.name,
+      email: values?.email,
+      allowedRoutes: values?.allowedRoutes ?? [],
     };
-    if (values.password) payload.password = values.password;
-    if (values.phone) payload.phone = values.phone;
-    if (values.address) payload.address = values.address;
+    if (values?.password) payload.password = values?.password;
+    if (values?.phone) payload.phone = values?.phone;
+    if (values?.address) payload.address = values?.address;
 
     const res = await tryCatchWrapper(
       editAdmin,
-      { params: record._id, body: payload },
+      { params: record?._id, body: payload },
       "Updating admin..."
     );
 

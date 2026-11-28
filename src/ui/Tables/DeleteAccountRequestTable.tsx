@@ -40,7 +40,7 @@ const DeleteAccountRequestTable: React.FC<Props> = ({
       title: "Name",
       key: "name",
       render: (_: unknown, record: IDeleteAccountRequest) =>
-        `${record.name || ""} ${record.sureName || ""}`.trim(),
+        `${record?.name || ""} ${record?.sureName || ""}`.trim(),
     },
     {
       title: "Email",
@@ -102,7 +102,7 @@ const DeleteAccountRequestTable: React.FC<Props> = ({
             </button>
           </Tooltip>
 
-          {record.deleteRequestStatus === "pending" && (
+          {record?.deleteRequestStatus === "pending" && (
             <>
               <Tooltip title="Approve">
                 <button

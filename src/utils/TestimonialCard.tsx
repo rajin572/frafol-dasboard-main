@@ -8,12 +8,12 @@ const TestimonialCard = ({ item }: { item: any }) => {
       <div className="flex flex-col items-center md:items-start p-3">
         <div className="flex items-center justify-start gap-2 mb-2">
           <img
-            src={item.image}
+            src={item?.image}
             alt="Testimonial"
             className=" h-10 w-10 rounded-full object-cover mx-auto"
           />
           <p className="w-full text-lg sm:text-xl text-[#00000080] text-center mb-1 font-bold ">
-            {item.name}
+            {item?.name}
           </p>
         </div>
         <Rate
@@ -22,7 +22,7 @@ const TestimonialCard = ({ item }: { item: any }) => {
           allowHalf
           character={<FaStar className="size-5 mb-2" />}
         />
-        <h1 className=" text-[#00000080] tracking-wide">{item.message}</h1>
+        <h1 className=" text-[#00000080] tracking-wide">{item?.message}</h1>
       </div>
     </div>
   );

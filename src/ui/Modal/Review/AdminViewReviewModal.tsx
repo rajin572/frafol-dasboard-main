@@ -83,7 +83,7 @@ const AdminViewReviewModal: React.FC<AdminViewReviewModalProps> = ({
             <div className="mt-3 text-right text-xs sm:text-sm text-gray-400">
               Reported on:{" "}
               {currentRecord?.createdAt
-                ? new Date(currentRecord.createdAt).toLocaleString()
+                ? new Date(currentRecord?.createdAt).toLocaleString()
                 : "N/A"}
             </div>
           </div>

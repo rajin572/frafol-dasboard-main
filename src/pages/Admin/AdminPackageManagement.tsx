@@ -54,7 +54,7 @@ const AdminPackageManagement = () => {
     const res = await tryCatchWrapper(
       deletePackage,
       {
-        params: data._id,
+        params: data?._id,
       },
       "Deleting package..."
     );

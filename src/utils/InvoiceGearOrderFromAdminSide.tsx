@@ -36,8 +36,8 @@ const InvoiceGearOrderFromAdminSide = ({
 }: {
   currentRecord: IGearOrder;
 }) => {
-  const gear = currentRecord.gearMarketplaceId;
-  const seller = currentRecord.sellerId;
+  const gear = currentRecord?.gearMarketplaceId;
+  const seller = currentRecord?.sellerId;
   const platformCommission = gear?.platformCommission || 0;
 
   // Street + number, zip code, town (seller's registered address)
@@ -59,15 +59,15 @@ const InvoiceGearOrderFromAdminSide = ({
           <Image src={AllImages.logo} style={styles.image} />
           <View style={styles.section}>
             <Text style={styles.text}>
-              <Text style={styles.textBold}>Číslo faktúry / Invoice number:</Text> {currentRecord.orderId}
+              <Text style={styles.textBold}>Číslo faktúry / Invoice number:</Text> {currentRecord?.orderId}
             </Text>
             <Text style={styles.text}>
-              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(currentRecord.createdAt)}
+              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(currentRecord?.createdAt)}
             </Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Dátum dodania / Date of service delivery:</Text>{" "}
-              {currentRecord.statusTimestamps?.deliveredAt
-                ? formatDate(currentRecord.statusTimestamps.deliveredAt)
+              {currentRecord?.statusTimestamps?.deliveredAt
+                ? formatDate(currentRecord?.statusTimestamps?.deliveredAt)
                 : "[dd.mm.yyyy]"}
             </Text>
           </View>
@@ -106,17 +106,17 @@ const InvoiceGearOrderFromAdminSide = ({
             </Text>
             {seller?.ico && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>IČO / Company ID:</Text> {seller.ico}
+                <Text style={styles.textBold}>IČO / Company ID:</Text> {seller?.ico}
               </Text>
             )}
             {seller?.dic && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>DIČ / Tax ID:</Text> {seller.dic}
+                <Text style={styles.textBold}>DIČ / Tax ID:</Text> {seller?.dic}
               </Text>
             )}
             {seller?.ic_dph && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>IČ DPH / VAT ID (if VAT payer):</Text> {seller.ic_dph}
+                <Text style={styles.textBold}>IČ DPH / VAT ID (if VAT payer):</Text> {seller?.ic_dph}
               </Text>
             )}
             <Text style={styles.text}>
@@ -132,15 +132,15 @@ const InvoiceGearOrderFromAdminSide = ({
             <Text style={styles.textBold}>Produkt (Product):</Text> {gear?.name}
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>ID objednávky (Order ID):</Text> {currentRecord.orderId}
+            <Text style={styles.textBold}>ID objednávky (Order ID):</Text> {currentRecord?.orderId}
           </Text>
           <Text style={styles.text}>
             <Text style={styles.textBold}>Kupujúci (Buyer):</Text>{" "}
-            {currentRecord.companyName || currentRecord.name} ({currentRecord.email})
+            {currentRecord?.companyName || currentRecord?.name} ({currentRecord?.email})
           </Text>
           <Text style={styles.text}>
             <Text style={styles.textBold}>Dodacia adresa (Shipping Address):</Text>{" "}
-            {currentRecord.shippingAddress}, {currentRecord.town}, {currentRecord.postCode}
+            {currentRecord?.shippingAddress}, {currentRecord?.town}, {currentRecord?.postCode}
           </Text>
         </View>
 

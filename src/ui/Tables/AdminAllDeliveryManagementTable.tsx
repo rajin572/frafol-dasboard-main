@@ -72,7 +72,7 @@ const AdminAllDeliveryManagementTable: React.FC<
       // The day the client confirmed the order as delivered (not the agreed delivery deadline).
       render: (_: unknown, record: IDeliveryManagement) =>
         record?.statusTimestamps?.deliveredAt
-          ? new Date(record.statusTimestamps.deliveredAt).toLocaleDateString()
+          ? new Date(record?.statusTimestamps?.deliveredAt).toLocaleDateString()
           : "N/A",
     },
     {

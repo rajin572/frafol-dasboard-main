@@ -63,7 +63,7 @@ const AdminManagement = () => {
   const handleDelete = async (record: IAdmin) => {
     const res = await tryCatchWrapper(
       deleteAdmin,
-      { params: record._id },
+      { params: record?._id },
       "Deleting admin..."
     );
     if (res?.statusCode === 200) {
@@ -179,7 +179,7 @@ const AdminManagement = () => {
               <span className="text-green-600 font-medium">All Routes</span>
             ) : currentRecord?.allowedRoutes?.length ? (
               <div className="flex flex-wrap gap-2">
-                {currentRecord.allowedRoutes.map((r) => (
+                {currentRecord?.allowedRoutes?.map((r) => (
                   <span
                     key={r}
                     className="bg-secondary-color/10 text-secondary-color px-2 py-1 rounded text-xs capitalize"

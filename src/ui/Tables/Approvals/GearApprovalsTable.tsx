@@ -109,7 +109,7 @@ const GearApprovalsTable: React.FC<GearApprovalsTableProps> = ({
       key: "shippingCompany",
       render: (_: unknown, record: IGear) => (
         <span className="capitalize">
-          {record.shippingCompany.name} - {record.shippingCompany.price}€
+          {record?.shippingCompany?.name} - {record?.shippingCompany?.price}€
         </span>
       ),
     },

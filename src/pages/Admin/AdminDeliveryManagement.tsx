@@ -79,19 +79,19 @@ const AdminDeliveryManagement = () => {
     if (activeTab === "professional") {
       res = await tryCatchWrapper(
         everOrderMakePayment,
-        { params: currentRecord._id },
+        { params: currentRecord?._id },
         "Making payment..."
       );
     } else if (activeTab === "gear") {
       res = await tryCatchWrapper(
         gearOrderMakePayment,
-        { params: currentRecord._id },
+        { params: currentRecord?._id },
         "Making payment..."
       );
     } else {
       res = await tryCatchWrapper(
         workshopOrderMakePayment,
-        { params: currentRecord._id },
+        { params: currentRecord?._id },
         "Making payment..."
       );
     }

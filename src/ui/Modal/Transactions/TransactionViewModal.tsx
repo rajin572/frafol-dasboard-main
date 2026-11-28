@@ -1,7 +1,8 @@
 import { Modal } from "antd";
 import InvoiceDownloadButtons from "../../Button/InvoiceDownloadButtons";
 import SubscriptionInvoiceButton from "../../Button/SubscriptionInvoiceButton";
-import { ITransaction } from "../../../types";
+import { IEventOrder, ITransaction } from "../../../types";
+import { useGetAllOrderManagementQuery } from "../../../redux/features/orderManagement/orderManagementApi";
 import { getTransactionInvoices } from "../../../utils/invoice/transactionInvoices";
 
 interface TransactionViewModalProps {
@@ -10,11 +11,30 @@ interface TransactionViewModalProps {
   currentRecord: ITransaction | null;
 }
 
+// A missing amount shows a dash, never an invented number.
+const euro = (value?: number | null) => (value == null ? "—" : `€${value.toFixed(2)}`);
+
 const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
   isViewModalVisible,
   handleCancel,
   currentRecord,
 }) => {
+  // The transaction only carries a partly populated order. Look the full order up (the same list
+  // the Order Management page uses) so the invoice has the customer's company details.
+  const eventOrderNumber =
+    currentRecord?.paymentType === "event" &&
+      currentRecord?.eventOrderId &&
+      typeof currentRecord?.eventOrderId !== "string"
+      ? currentRecord?.eventOrderId?.orderId
+      : undefined;
+  const { data: fullOrderResponse } = useGetAllOrderManagementQuery(
+    { page: 1, limit: 10, searchTerm: eventOrderNumber },
+    { skip: !isViewModalVisible || !eventOrderNumber }
+  );
+  const fullEventOrder = (fullOrderResponse?.data as IEventOrder[] | undefined)?.find(
+    (order) => order?.orderId === eventOrderNumber
+  );
+
   if (!currentRecord) return null;
 
   const formatDate = (dateStr: string) =>
@@ -26,39 +46,39 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
       minute: "2-digit",
     });
 
-  const paymentType = currentRecord.paymentType;
+  const paymentType = currentRecord?.paymentType;
   const isSubscription = paymentType === "subscription";
 
   // Event / gear / workshop: the invoices of the order.
   const hasOrderInvoices =
     paymentType === "event" || paymentType === "gear" || paymentType === "workshop";
-  const invoices = hasOrderInvoices ? getTransactionInvoices(currentRecord) : null;
-  const showPaymentInvoices = currentRecord.paymentStatus === "completed";
+  const invoices = hasOrderInvoices ? getTransactionInvoices(currentRecord, fullEventOrder) : null;
+  const showPaymentInvoices = currentRecord?.paymentStatus === "completed";
 
   // ── Per-type pricing values ──────────────────────────────────────────
   const eventOrder =
     paymentType === "event" &&
-      currentRecord.eventOrderId &&
-      typeof currentRecord.eventOrderId !== "string"
-      ? currentRecord.eventOrderId
+      currentRecord?.eventOrderId &&
+      typeof currentRecord?.eventOrderId !== "string"
+      ? currentRecord?.eventOrderId
       : null;
 
   const gear =
-    paymentType === "gear" && currentRecord.gear ? currentRecord.gear : null;
+    paymentType === "gear" && currentRecord?.gear ? currentRecord?.gear : null;
 
   const workshop =
     paymentType === "workshop" &&
-      currentRecord.workshopId &&
-      typeof currentRecord.workshopId !== "string"
-      ? currentRecord.workshopId
+      currentRecord?.workshopId &&
+      typeof currentRecord?.workshopId !== "string"
+      ? currentRecord?.workshopId
       : null;
 
   const eventServiceFee = eventOrder
-    ? (eventOrder.priceWithServiceFee || 0) - (eventOrder.price || 0)
+    ? (eventOrder?.priceWithServiceFee || 0) - (eventOrder?.price || 0)
     : 0;
 
   const workshopServiceFee = workshop
-    ? workshop.mainPrice - workshop.price - workshop.vatAmount
+    ? workshop?.mainPrice - workshop?.price - workshop?.vatAmount
     : 0;
 
   return (
@@ -79,7 +99,7 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
             {/* ── Common fields ── */}
             <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
               <span className="font-semibold">Date:</span>
-              <span>{formatDate(currentRecord.createdAt)}</span>
+              <span>{formatDate(currentRecord?.createdAt)}</span>
             </div>
 
             <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
@@ -89,15 +109,15 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
 
             <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
               <span className="font-semibold">Client Name:</span>
-              <span>{currentRecord.client?.name || currentRecord.userId?.name || "—"}</span>
+              <span>{currentRecord?.client?.name || currentRecord?.userId?.name || "—"}</span>
             </div>
 
             {!isSubscription && (
               <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                 <span className="font-semibold">Professional Name:</span>
                 <span>
-                  {currentRecord.seller?.name ||
-                    currentRecord.serviceProviderId?.name ||
+                  {currentRecord?.seller?.name ||
+                    currentRecord?.serviceProviderId?.name ||
                     "—"}
                 </span>
               </div>
@@ -106,7 +126,7 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
             {isSubscription && (
               <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                 <span className="font-semibold">Subscription Days:</span>
-                <span>{currentRecord.subscriptionDays ?? "—"} days</span>
+                <span>{currentRecord?.subscriptionDays ?? "—"} days</span>
               </div>
             )}
 
@@ -117,8 +137,8 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
                 <span>
                   {eventOrder?.orderId ||
                     workshop?.orderId ||
-                    currentRecord.orderId ||
-                    currentRecord._id.slice(-8).toUpperCase()}
+                    currentRecord?.orderId ||
+                    currentRecord?._id?.slice(-8)?.toUpperCase()}
                 </span>
               </div>
             )}
@@ -126,13 +146,13 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
             <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
               <span className="font-semibold text-nowrap">Transaction ID:</span>
               <span className="text-wrap max-w-[200px] lg:max-w-[350px] break-all">
-                {currentRecord.transactionId}
+                {currentRecord?.transactionId}
               </span>
             </div>
 
             <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
               <span className="font-semibold">Payment Method:</span>
-              <span className="capitalize">{currentRecord.paymentMethod}</span>
+              <span className="capitalize">{currentRecord?.paymentMethod}</span>
             </div>
 
             {/* ── Event pricing ── */}
@@ -140,7 +160,7 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
               <>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Price:</span>
-                  <span>€{(eventOrder.price || 0).toFixed(2)}</span>
+                  <span>€{eventOrder?.price?.toFixed(2)}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Service Fee:</span>
@@ -148,13 +168,13 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">VAT:</span>
-                  <span>€{(eventOrder.vatAmount || 0).toFixed(2)}</span>
+                  <span>€{eventOrder?.vatAmount?.toFixed(2)}</span>
                 </div>
-                {(currentRecord.couponDiscount ?? 0) > 0 && (
+                {(currentRecord?.couponDiscount ?? 0) > 0 && (
                   <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                     <span className="font-semibold text-success">Coupon Discount:</span>
                     <span className="text-success">
-                      -€{(currentRecord.couponDiscount ?? 0).toFixed(2)}
+                      -€{currentRecord?.couponDiscount?.toFixed(2)}
                     </span>
                   </div>
                 )}
@@ -166,33 +186,33 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
               <>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Item:</span>
-                  <span>{gear.name}</span>
+                  <span>{gear?.name}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Price:</span>
-                  <span>€{gear.price.toFixed(2)}</span>
+                  <span>€{gear?.price?.toFixed(2)}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Service Fee:</span>
-                  <span>€{gear.platformCommission.toFixed(2)}</span>
+                  <span>€{gear?.platformCommission?.toFixed(2)}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">VAT:</span>
-                  <span>€{gear.totalVatAmount.toFixed(2)}</span>
+                  <span>€{gear?.totalVatAmount?.toFixed(2)}</span>
                 </div>
-                {gear.shippingCompany && (
+                {gear?.shippingCompany && (
                   <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                     <span className="font-semibold">
-                      Shipping ({gear.shippingCompany.name}):
+                      Shipping ({gear?.shippingCompany?.name}):
                     </span>
-                    <span>€{gear.shippingCompany.price.toFixed(2)}</span>
+                    <span>€{gear?.shippingCompany?.price?.toFixed(2)}</span>
                   </div>
                 )}
-                {(currentRecord.couponDiscount ?? 0) > 0 && (
+                {(currentRecord?.couponDiscount ?? 0) > 0 && (
                   <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                     <span className="font-semibold text-success">Coupon Discount:</span>
                     <span className="text-success">
-                      -€{(currentRecord.couponDiscount ?? 0).toFixed(2)}
+                      -€{currentRecord?.couponDiscount?.toFixed(2)}
                     </span>
                   </div>
                 )}
@@ -204,11 +224,11 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
               <>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Workshop:</span>
-                  <span>{workshop.title}</span>
+                  <span>{workshop?.title}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Price:</span>
-                  <span>€{workshop.price.toFixed(2)}</span>
+                  <span>€{workshop?.price?.toFixed(2)}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">Service Fee:</span>
@@ -216,13 +236,13 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
                 </div>
                 <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                   <span className="font-semibold">VAT:</span>
-                  <span>€{workshop.vatAmount.toFixed(2)}</span>
+                  <span>€{workshop?.vatAmount?.toFixed(2)}</span>
                 </div>
-                {(currentRecord.couponDiscount ?? 0) > 0 && (
+                {(currentRecord?.couponDiscount ?? 0) > 0 && (
                   <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
                     <span className="font-semibold text-success">Coupon Discount:</span>
                     <span className="text-success">
-                      -€{(currentRecord.couponDiscount ?? 0).toFixed(2)}
+                      -€{currentRecord?.couponDiscount?.toFixed(2)}
                     </span>
                   </div>
                 )}
@@ -234,12 +254,12 @@ const TransactionViewModal: React.FC<TransactionViewModalProps> = ({
               <span className="text-secondary-color">Total Amount:</span>
               <span className="text-success">
                 {eventOrder
-                  ? `€${(eventOrder.totalPrice || 0).toFixed(2)}`
+                  ? euro(eventOrder?.totalPrice)
                   : gear
-                    ? `€${gear.mainPrice.toFixed(2)}`
+                    ? euro(gear?.mainPrice)
                     : workshop
-                      ? `€${workshop.mainPrice.toFixed(2)}`
-                      : `€${(currentRecord.amount || 0).toFixed(2)}`}
+                      ? euro(workshop?.mainPrice)
+                      : euro(currentRecord?.amount)}
               </span>
             </div>
           </div>

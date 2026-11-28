@@ -45,7 +45,7 @@ const SubscriptionTransactionTable: React.FC<SubscriptionTransactionTableProps> 
       title: "Subscription Days",
       key: "subscriptionDays",
       render: (_: any, record: ITransaction) =>
-        record?.subscriptionDays ? `${record.subscriptionDays} days` : "—",
+        record?.subscriptionDays ? `${record?.subscriptionDays} days` : "—",
     },
     {
       title: "Amount",

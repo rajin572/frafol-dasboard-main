@@ -36,7 +36,7 @@ const DeleteAccountRequestDetailModal: React.FC<Props> = ({
           <img
             src={
               record?.profileImage
-                ? resolveMediaUrl(record.profileImage)
+                ? resolveMediaUrl(record?.profileImage)
                 : AllImages.profile
             }
             alt={record?.name}

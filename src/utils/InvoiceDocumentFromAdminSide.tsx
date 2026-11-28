@@ -36,17 +36,17 @@ const InvoiceDocumentFromAdminSide = ({
 }: {
   currentRecord: IEventOrder;
 }) => {
-  const subtotal = currentRecord.price || 0;
-  const serviceFee = (currentRecord.priceWithServiceFee || 0) - subtotal;
-  const couponDiscountAmount = currentRecord.couponDiscount || 0;
+  const subtotal = currentRecord?.price || 0;
+  const serviceFee = (currentRecord?.priceWithServiceFee || 0) - subtotal;
+  const couponDiscountAmount = currentRecord?.couponDiscount || 0;
   const effectiveServiceFee = serviceFee - couponDiscountAmount;
 
-  const clientIsCompany = !!currentRecord.serviceProviderId?.ico;
+  const clientIsCompany = !!currentRecord?.serviceProviderId?.ico;
 
   // Street + number, zip code, town (professional's registered address)
   const professionalAddressParts = [
-    currentRecord.serviceProviderId?.address,
-    [currentRecord.serviceProviderId?.zipCode, currentRecord.serviceProviderId?.town]
+    currentRecord?.serviceProviderId?.address,
+    [currentRecord?.serviceProviderId?.zipCode, currentRecord?.serviceProviderId?.town]
       .filter(Boolean)
       .join(" "),
   ].filter(Boolean);
@@ -56,9 +56,9 @@ const InvoiceDocumentFromAdminSide = ({
       : "__________";
 
   const orderName =
-    (currentRecord.orderType === "custom"
-      ? currentRecord.packageName
-      : currentRecord.packageId?.title) || currentRecord.title;
+    (currentRecord?.orderType === "custom"
+      ? currentRecord?.packageName
+      : currentRecord?.packageId?.title) || currentRecord?.title;
 
   return (
     <Document language="sk">
@@ -70,14 +70,14 @@ const InvoiceDocumentFromAdminSide = ({
           <View style={styles.section}>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Číslo faktúry / Invoice number:</Text> 
-              {currentRecord.orderId}
+              {currentRecord?.orderId}
             </Text>
             <Text style={styles.text}>
-              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(currentRecord.createdAt)}
+              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(currentRecord?.createdAt)}
             </Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Dátum dodania / Date of service delivery:</Text>{" "}
-              {formatDate(currentRecord.deliveryDate || currentRecord.date)}
+              {formatDate(currentRecord?.deliveryDate || currentRecord?.date)}
             </Text>
           </View>
         </View>
@@ -105,15 +105,15 @@ const InvoiceDocumentFromAdminSide = ({
           {/* Client Information (Photographer/Videographer) */}
           <View style={styles.section}>
             <Text style={styles.subHeader}>
-              ODBERATEĽ / CLIENT ({currentRecord.serviceType === "photography"
+              ODBERATEĽ / CLIENT ({currentRecord?.serviceType === "photography"
                 ? "Photographer"
-                : currentRecord.serviceType === "videography"
+                : currentRecord?.serviceType === "videography"
                   ? "Videographer"
                   : "Both"})
             </Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Názov firmy / Company name:</Text>{" "}
-              {currentRecord.serviceProviderId.companyName || currentRecord.serviceProviderId.name || "___"}
+              {currentRecord?.serviceProviderId?.companyName || currentRecord?.serviceProviderId?.name || "___"}
             </Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Adresa / Address:</Text>{" "}
@@ -123,14 +123,14 @@ const InvoiceDocumentFromAdminSide = ({
               <>
                 <Text style={styles.text}>
                   <Text style={styles.textBold}>IČO / Company ID:</Text>{" "}
-                  {currentRecord.serviceProviderId.ico}
+                  {currentRecord?.serviceProviderId?.ico}
                 </Text>
                 <Text style={styles.text}>
-                  <Text style={styles.textBold}>DIČ / Tax ID:</Text> {currentRecord.serviceProviderId.dic || "____"}
+                  <Text style={styles.textBold}>DIČ / Tax ID:</Text> {currentRecord?.serviceProviderId?.dic || "____"}
                 </Text>
                 <Text style={styles.text}>
                   <Text style={styles.textBold}>IČ DPH / VAT ID (if VAT payer):</Text>{" "}
-                  {currentRecord.serviceProviderId.ic_dph || "____"}
+                  {currentRecord?.serviceProviderId?.ic_dph || "____"}
                 </Text>
               </>
             )}
@@ -168,7 +168,7 @@ const InvoiceDocumentFromAdminSide = ({
           {couponDiscountAmount > 0 && (
             <View style={styles.tableRow}>
               <Text style={styles.tableCellDark}>
-                Zľavový kupón / Coupon discount{currentRecord.couponCode ? ` (${currentRecord.couponCode})` : ""}
+                Zľavový kupón / Coupon discount{currentRecord?.couponCode ? ` (${currentRecord?.couponCode})` : ""}
               </Text>
               <Text style={styles.tableCellDark}>
                 1 ks / <Text style={{ color: "#ad2b08" }}>pc</Text>

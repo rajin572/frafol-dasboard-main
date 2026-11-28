@@ -52,7 +52,7 @@ const AdminGearMarketplacePage = () => {
     const res = await tryCatchWrapper(
       deleteGear,
       {
-        params: data._id,
+        params: data?._id,
       },
       "Deleting gear..."
     );
@@ -83,7 +83,7 @@ const AdminGearMarketplacePage = () => {
         showDeleteModal={showDeleteModal}
         setPage={setPage}
         page={page}
-        total={gearMarketplaceData.length}
+        total={gearMarketplaceData?.length}
         limit={limit}
       />
       <DeleteModal<IGear>

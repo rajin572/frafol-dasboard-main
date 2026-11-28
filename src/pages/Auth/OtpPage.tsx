@@ -40,7 +40,7 @@ const OTPVerify = () => {
         Cookies.remove("frafoldashboard_forgetEmail");
         Cookies.set(
           "frafoldashboard_forgetOtpMatchToken",
-          res.data.forgetOtpMatchToken,
+          res?.data?.forgetOtpMatchToken,
           {
             path: "/",
             expires: 1,

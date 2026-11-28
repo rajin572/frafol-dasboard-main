@@ -43,9 +43,9 @@ const ViewWorkshopParticipantsModal: React.FC<ViewWorkshopParticipantsModalProps
     // fill both from the workshop this list belongs to.
     const toInvoiceSource = (participant: IWorkshopParticipant) => {
         const participantWorkshop =
-            typeof participant.workshopId === "object" ? participant.workshopId : undefined;
+            typeof participant?.workshopId === "object" ? participant?.workshopId : undefined;
         const participantInstructor =
-            typeof participant.instructorId === "object" ? participant.instructorId : undefined;
+            typeof participant?.instructorId === "object" ? participant?.instructorId : undefined;
         return {
             record: { ...participant, workshopId: { ...participantWorkshop, ...workshop } },
             instructor: { ...workshop?.authorId, ...participantInstructor },
@@ -137,9 +137,9 @@ const ViewWorkshopParticipantsModal: React.FC<ViewWorkshopParticipantsModalProps
                 return (
                     <div className="min-w-[440px]">
                         <InvoiceDownloadButtons
-                            orderId={record.orderId}
+                            orderId={record?.orderId}
                             getInvoices={() => buildWorkshopInvoices(invoiceRecord, instructor)}
-                            showPayment={isOrderPaid(record.paymentStatus, record.paidAt)}
+                            showPayment={isOrderPaid(record?.paymentStatus, record?.paidAt)}
                             showFinal={isWorkshopCompleted(invoiceRecord)}
                             compact
                         />

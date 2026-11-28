@@ -44,54 +44,54 @@ const SubscriptionTransactionViewModal: React.FC<Props> = ({
         <div className="text-xs sm:text-sm lg:text-base space-y-2">
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Date:</span>
-            <span>{formatDate(currentRecord.createdAt)}</span>
+            <span>{formatDate(currentRecord?.createdAt)}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Subscriber Name:</span>
-            <span>{currentRecord.userId?.name || "—"}</span>
+            <span>{currentRecord?.userId?.name || "—"}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Email:</span>
-            <span>{currentRecord.userId?.email || "—"}</span>
+            <span>{currentRecord?.userId?.email || "—"}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Subscription Days:</span>
-            <span>{currentRecord.subscriptionDays ?? "—"} days</span>
+            <span>{currentRecord?.subscriptionDays ?? "—"} days</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold text-nowrap">Transaction ID:</span>
             <span className="text-wrap max-w-[200px] lg:max-w-[350px] break-all text-right">
-              {currentRecord.transactionId}
+              {currentRecord?.transactionId}
             </span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Payment Method:</span>
-            <span className="capitalize">{currentRecord.paymentMethod}</span>
+            <span className="capitalize">{currentRecord?.paymentMethod}</span>
           </div>
 
           <div className="flex items-center justify-between border-b border-[#E1E1E1] pb-2">
             <span className="font-semibold">Status:</span>
             <span
-              className={`capitalize font-medium ${currentRecord.paymentStatus === "completed"
+              className={`capitalize font-medium ${currentRecord?.paymentStatus === "completed"
                 ? "text-green-600"
-                : currentRecord.paymentStatus === "failed"
+                : currentRecord?.paymentStatus === "failed"
                   ? "text-red-600"
                   : "text-yellow-600"
                 }`}
             >
-              {currentRecord.paymentStatus}
+              {currentRecord?.paymentStatus}
             </span>
           </div>
 
           <div className="flex items-center justify-between font-bold">
             <span className="text-secondary-color">Amount:</span>
             <span className="text-success">
-              {currentRecord.amount?.toFixed(2)}€
+              {currentRecord?.amount?.toFixed(2)}€
             </span>
           </div>
         </div>
@@ -110,7 +110,7 @@ const SubscriptionTransactionViewModal: React.FC<Props> = ({
               </span>
             </Checkbox>
             <p className="text-xs sm:text-sm lg:text-base ml-6 text-[#989898]">
-              Agreed on: {formatDateWithAtTime(currentRecord.createdAt)}
+              Agreed on: {formatDateWithAtTime(currentRecord?.createdAt)}
             </p>
           </div>
         </div>

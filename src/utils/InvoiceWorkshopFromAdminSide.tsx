@@ -39,15 +39,15 @@ const InvoiceWorkshopFromAdminSide = ({
   professional?: UserSummary;
 }) => {
   const workshop =
-    record.workshopId && typeof record.workshopId !== "string"
-      ? record.workshopId
+    record?.workshopId && typeof record?.workshopId !== "string"
+      ? record?.workshopId
       : null;
   const price = workshop?.price || 0;
   const vatAmount = workshop?.vatAmount || 0;
   const mainPrice = workshop?.mainPrice || 0;
   const platformCommission = mainPrice - price - vatAmount;
   const invoiceRef =
-    workshop?.orderId || record.orderId || record._id?.slice(-8).toUpperCase() || "—";
+    workshop?.orderId || record?.orderId || record?._id?.slice(-8)?.toUpperCase() || "—";
 
   // Street + zip + town (instructor's registered address)
   const professionalAddressParts = [
@@ -60,9 +60,9 @@ const InvoiceWorkshopFromAdminSide = ({
       : "__________";
 
   const participantName =
-    (record.isRegisterAsCompany && record.companyName) ||
-    record.name ||
-    record.userId?.name ||
+    (record?.isRegisterAsCompany && record?.companyName) ||
+    record?.name ||
+    record?.userId?.name ||
     "____";
 
   return (
@@ -77,7 +77,7 @@ const InvoiceWorkshopFromAdminSide = ({
               <Text style={styles.textBold}>Číslo faktúry / Invoice number:</Text> {invoiceRef}
             </Text>
             <Text style={styles.text}>
-              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(record.createdAt)}
+              <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(record?.createdAt)}
             </Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Dátum dodania / Date of service delivery:</Text> {formatDate(workshop?.date)}
@@ -118,17 +118,17 @@ const InvoiceWorkshopFromAdminSide = ({
             </Text>
             {professional?.ico && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>IČO / Company ID:</Text> {professional.ico}
+                <Text style={styles.textBold}>IČO / Company ID:</Text> {professional?.ico}
               </Text>
             )}
             {professional?.dic && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>DIČ / Tax ID:</Text> {professional.dic}
+                <Text style={styles.textBold}>DIČ / Tax ID:</Text> {professional?.dic}
               </Text>
             )}
             {professional?.ic_dph && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>IČ DPH / VAT ID (if VAT payer):</Text> {professional.ic_dph}
+                <Text style={styles.textBold}>IČ DPH / VAT ID (if VAT payer):</Text> {professional?.ic_dph}
               </Text>
             )}
           </View>
@@ -141,19 +141,19 @@ const InvoiceWorkshopFromAdminSide = ({
             <Text style={styles.textBold}>Workshop:</Text> {workshop?.title || "—"}
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>Účastník / Participant:</Text> {participantName} ({record.userId?.email || "—"})
+            <Text style={styles.textBold}>Účastník / Participant:</Text> {participantName} ({record?.userId?.email || "—"})
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>Adresa / Address:</Text> {record.streetAddress || "__________"}
+            <Text style={styles.textBold}>Adresa / Address:</Text> {record?.streetAddress || "__________"}
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>PSČ / Zip code:</Text> {record.zipCode || "____"}
+            <Text style={styles.textBold}>PSČ / Zip code:</Text> {record?.zipCode || "____"}
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>Mesto / Town:</Text> {record.town || "____"}
+            <Text style={styles.textBold}>Mesto / Town:</Text> {record?.town || "____"}
           </Text>
           <Text style={styles.text}>
-            <Text style={styles.textBold}>Krajina / Country:</Text> {record.country || "____"}
+            <Text style={styles.textBold}>Krajina / Country:</Text> {record?.country || "____"}
           </Text>
         </View>
 

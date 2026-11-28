@@ -29,7 +29,7 @@ const Sidebar: React.FC<SidebarProps> = ({
       : [];
 
   // Add the logout item
-  menuItems.push({
+  menuItems?.push({
     key: "logout",
     icon: (
       <img

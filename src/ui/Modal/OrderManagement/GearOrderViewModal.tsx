@@ -148,9 +148,9 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
               <p>
                 <span className="font-semibold text-black">Address:</span>{" "}
                 {currentRecord?.companyAddress}
-                {currentRecord?.companyTown ? `, ${currentRecord.companyTown}` : ""}
+                {currentRecord?.companyTown ? `, ${currentRecord?.companyTown}` : ""}
                 {currentRecord?.companyPostCode
-                  ? `, ${currentRecord.companyPostCode}`
+                  ? `, ${currentRecord?.companyPostCode}`
                   : ""}
               </p>
               <p>
@@ -183,8 +183,8 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
           <h3 className="font-semibold mb-2">Shipping Address</h3>
           <p className="text-sm ">
             {currentRecord?.shippingAddress}
-            {currentRecord?.town ? `, ${currentRecord.town}` : ""}
-            {currentRecord?.postCode ? `, ${currentRecord.postCode}` : ""}
+            {currentRecord?.town ? `, ${currentRecord?.town}` : ""}
+            {currentRecord?.postCode ? `, ${currentRecord?.postCode}` : ""}
           </p>
         </div>
 
@@ -198,7 +198,7 @@ const GearOrderViewModal: React.FC<GearOrderViewModalProps> = ({
           <div className="bg-white rounded-lg border border-[#E1E1E1] p-4">
             <h3 className="font-semibold mb-3">Invoices</h3>
             <InvoiceDownloadButtons
-              orderId={currentRecord.orderId}
+              orderId={currentRecord?.orderId}
               getInvoices={() => buildGearInvoices(currentRecord)}
               showPayment={showPaymentInvoices}
               showFinal={showFinalInvoices}

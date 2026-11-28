@@ -22,10 +22,10 @@ const AdminCreateCuponModal: React.FC<AdminCreateCuponModalProps> = ({
   const onSubmit = async (values: any) => {
     const formattedValues = {
       ...values,
-      amount: Number(values.amount),
-      limit: Number(values.limit),
-      minimumSpend: Number(values.minimumSpend),
-      expiryDate: values.expiryDate ? values.expiryDate.format() : null,
+      amount: Number(values?.amount),
+      limit: Number(values?.limit),
+      minimumSpend: Number(values?.minimumSpend),
+      expiryDate: values?.expiryDate ? values?.expiryDate?.format() : null,
     };
 
     console.log(formattedValues);

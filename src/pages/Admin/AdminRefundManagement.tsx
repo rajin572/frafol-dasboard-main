@@ -51,12 +51,12 @@ const AdminRefundManagement = () => {
   );
 
   const eventOrdersList: IRefundManagement[] = useMemo(
-    () => (Array.isArray(eventOrdersData?.data?.result) ? eventOrdersData.data.result : []),
+    () => (Array.isArray(eventOrdersData?.data?.result) ? eventOrdersData?.data?.result : []),
     [eventOrdersData]
   );
 
   const eventOrdersTotal: number =
-    eventOrdersData?.data?.meta?.total ?? eventOrdersList.length;
+    eventOrdersData?.data?.meta?.total ?? eventOrdersList?.length;
 
   // 2. Gear refunds: GET /gear-order/refund-management (same response shape)
   const {
@@ -78,12 +78,12 @@ const AdminRefundManagement = () => {
   );
 
   const gearOrdersList: IRefundManagement[] = useMemo(
-    () => (Array.isArray(gearOrdersData?.data?.result) ? gearOrdersData.data.result : []),
+    () => (Array.isArray(gearOrdersData?.data?.result) ? gearOrdersData?.data?.result : []),
     [gearOrdersData]
   );
 
   const gearOrdersTotal: number =
-    gearOrdersData?.data?.meta?.total ?? gearOrdersList.length;
+    gearOrdersData?.data?.meta?.total ?? gearOrdersList?.length;
 
   // Both endpoints use the same filter: paymentStatus=unpaid (refund still pending) or paid (already refunded).
   const paymentFilterOptions = [
@@ -116,7 +116,7 @@ const AdminRefundManagement = () => {
     if (activeTab === "professional") {
       res = await tryCatchWrapper(
         eventOrderCompleteRefund,
-        { params: target._id },
+        { params: target?._id },
         "Processing refund..."
       );
       if (res) {
@@ -126,7 +126,7 @@ const AdminRefundManagement = () => {
     } else if (activeTab === "gear") {
       res = await tryCatchWrapper(
         gearOrderCompleteRefund,
-        { params: target._id },
+        { params: target?._id },
         "Processing refund..."
       );
       if (res) {

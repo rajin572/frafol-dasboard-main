@@ -53,7 +53,7 @@ const AdminAllCategories = () => {
   }, [categoryData]);
 
   const filteredData = items?.filter((item: any) => {
-    return item?.title?.toLowerCase().includes(searchText.toLowerCase());
+    return item?.title?.toLowerCase()?.includes(searchText.toLowerCase());
   });
 
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
@@ -101,8 +101,8 @@ const AdminAllCategories = () => {
     setItems(swappedData);
 
     // Prepare data for backend - only send items with updated orders
-    const categories = swappedData.map((item, index) => ({
-      _id: item._id,
+    const categories = swappedData?.map((item, index) => ({
+      _id: item?._id,
       order: index + 1, // New order based on position (1-indexed)
     }));
 

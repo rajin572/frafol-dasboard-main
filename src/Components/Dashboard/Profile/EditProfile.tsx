@@ -59,10 +59,10 @@ const EditProfile = () => {
   }, [form, profileData?.email, profileData?.name, profileImage]);
 
   const handleImageUpload = (info: any) => {
-    if (info.file.status === "removed") {
+    if (info?.file?.status === "removed") {
       setImageUrl(profileImage); // Reset to null or fallback image
     } else {
-      const file = info.file.originFileObj || info.file; // Handle the file object safely
+      const file = info?.file?.originFileObj || info?.file; // Handle the file object safely
       if (file) {
         setImageUrl(URL.createObjectURL(file)); // Set the preview URL of the selected image
       } else {

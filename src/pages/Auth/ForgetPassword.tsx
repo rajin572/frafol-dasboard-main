@@ -35,11 +35,11 @@ const ForgotPassword = () => {
     );
     if (res?.statusCode === 200) {
       form.resetFields();
-      Cookies.set("frafoldashboard_forgetToken", res.data.forgetToken, {
+      Cookies.set("frafoldashboard_forgetToken", res?.data?.forgetToken, {
         path: "/",
         expires: 1,
       });
-      Cookies.set("frafoldashboard_forgetEmail", JSON.stringify(values.email), {
+      Cookies.set("frafoldashboard_forgetEmail", JSON.stringify(values?.email), {
         path: "/",
         expires: 1,
       });

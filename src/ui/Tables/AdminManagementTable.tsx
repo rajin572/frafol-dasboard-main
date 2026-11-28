@@ -41,7 +41,7 @@ const AdminManagementTable: React.FC<Props> = ({
       title: "Name",
       key: "name",
       render: (_: unknown, record: IAdmin) =>
-        `${record.name} ${record.sureName || ""}`.trim(),
+        `${record?.name} ${record?.sureName || ""}`.trim(),
     },
     {
       title: "Email",
@@ -104,7 +104,7 @@ const AdminManagementTable: React.FC<Props> = ({
             </button>
           </Tooltip>
 
-          {record._id !== currentUserId && (
+          {record?._id !== currentUserId && (
             <Tooltip title="Delete">
               <button
                 className="!p-0 !bg-transparent !border-none !text-error-color cursor-pointer"

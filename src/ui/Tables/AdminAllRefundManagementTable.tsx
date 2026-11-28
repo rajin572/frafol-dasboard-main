@@ -93,31 +93,31 @@ const AdminAllRefundManagementTable: React.FC<AdminAllRefundManagementTableProps
           record?.totalPrice !== null &&
           record?.totalPrice > 0
         ) {
-          return `${record.totalPrice}€`;
+          return `${record?.totalPrice}€`;
         }
         if (
           record?.priceWithServiceFee !== undefined &&
           record?.priceWithServiceFee !== null &&
           record?.priceWithServiceFee > 0
         ) {
-          return `${record.priceWithServiceFee}€`;
+          return `${record?.priceWithServiceFee}€`;
         }
         if (
           record?.price !== undefined &&
           record?.price !== null &&
           record?.price > 0
         ) {
-          return `${record.price}€`;
+          return `${record?.price}€`;
         }
-        if (record?.budget_range) return record.budget_range;
+        if (record?.budget_range) return record?.budget_range;
         if (
           record?.refundAmount !== undefined &&
           record?.refundAmount !== null
         ) {
-          return `${record.refundAmount}€`;
+          return `${record?.refundAmount}€`;
         }
         if (record?.totalPrice !== undefined && record?.totalPrice !== null) {
-          return `${record.totalPrice}€`;
+          return `${record?.totalPrice}€`;
         }
         return "N/A";
       },

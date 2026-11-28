@@ -61,7 +61,7 @@ const DeleteAccountRequests = () => {
     if (!currentRecord) return;
     const res = await tryCatchWrapper(
       approveRequest,
-      { params: currentRecord._id },
+      { params: currentRecord?._id },
       "Approving request..."
     );
     if (res?.success) handleCancel();
@@ -71,7 +71,7 @@ const DeleteAccountRequests = () => {
     if (!currentRecord) return;
     const res = await tryCatchWrapper(
       rejectRequest,
-      { params: currentRecord._id, body: { reason } },
+      { params: currentRecord?._id, body: { reason } },
       "Rejecting request..."
     );
     if (res?.success) handleCancel();

@@ -86,7 +86,7 @@ const InteractionCommunityForum = () => {
       declineCommunityForum,
       {
         params: record?._id,
-        body: { reason: value.reason }, // Passing the reason for decline in the body
+        body: { reason: value?.reason }, // Passing the reason for decline in the body
       },
       "Declining..."
     );

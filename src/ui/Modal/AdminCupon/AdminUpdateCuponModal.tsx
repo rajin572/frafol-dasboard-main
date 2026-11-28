@@ -27,13 +27,13 @@ const AdminUpdateCuponModal: React.FC<AdminUpdateCuponModalProps> = ({
   useEffect(() => {
     if (currentRecord) {
       form.setFieldsValue({
-        code: currentRecord.code,
-        amount: currentRecord.amount,
-        limit: currentRecord.limit,
-        minimumSpend: currentRecord.minimumSpend,
+        code: currentRecord?.code,
+        amount: currentRecord?.amount,
+        limit: currentRecord?.limit,
+        minimumSpend: currentRecord?.minimumSpend,
         // Use Day.js to parse and format the date
-        expiryDate: currentRecord.expiryDate
-          ? dayjs(currentRecord.expiryDate)
+        expiryDate: currentRecord?.expiryDate
+          ? dayjs(currentRecord?.expiryDate)
           : null,
       });
     }
@@ -43,10 +43,10 @@ const AdminUpdateCuponModal: React.FC<AdminUpdateCuponModalProps> = ({
   const onSubmit = async (values: any) => {
     const formattedValues = {
       ...values,
-      amount: Number(values.amount),
-      limit: Number(values.limit),
-      minimumSpend: Number(values.minimumSpend),
-      expiryDate: values.expiryDate ? values.expiryDate.format() : null,
+      amount: Number(values?.amount),
+      limit: Number(values?.limit),
+      minimumSpend: Number(values?.minimumSpend),
+      expiryDate: values?.expiryDate ? values?.expiryDate?.format() : null,
     };
 
     console.log(formattedValues);

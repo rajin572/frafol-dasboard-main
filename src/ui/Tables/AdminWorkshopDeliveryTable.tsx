@@ -71,7 +71,7 @@ const AdminWorkshopDeliveryTable: React.FC<AdminWorkshopDeliveryTableProps> = ({
       key: "date",
       render: (_: unknown, record: IWorkshopDelivery) =>
         record?.workshopId?.date
-          ? formatDate(record.workshopId.date)
+          ? formatDate(record?.workshopId?.date)
           : "—",
     },
     {

@@ -47,8 +47,8 @@ const InteractionMessagesTable: React.FC<InteractionMessagesTableProps> = ({
       dataIndex: "chat",
       key: "clientName",
       render: (_: unknown, record: IInteractionMessage) => {
-        const client = record.chat.users.find(
-          (user) => user.role === "both" // assuming 'both' means client
+        const client = record?.chat?.users?.find(
+          (user) => user?.role === "both" // assuming 'both' means client
         );
         return `${client?.name || ""} ${client?.sureName || ""}`;
       },
@@ -58,8 +58,8 @@ const InteractionMessagesTable: React.FC<InteractionMessagesTableProps> = ({
       dataIndex: "chat",
       key: "photographer",
       render: (_: unknown, record: IInteractionMessage) => {
-        const photographer = record.chat.users.find(
-          (user) => user.role === "admin" // adjust if photographers have a different role
+        const photographer = record?.chat?.users?.find(
+          (user) => user?.role === "admin" // adjust if photographers have a different role
         );
         return `${photographer?.name || ""} ${photographer?.sureName || ""}`;
       },

@@ -23,7 +23,7 @@ const UpdateSubscriptionModal: React.FC<UpdateSubscriptionModalProps> = ({
   useEffect(() => {
     if (currentRecord) {
       form.setFieldsValue({
-        price: currentRecord.price,
+        price: currentRecord?.price,
       });
     }
   }, [currentRecord, form]);
@@ -32,7 +32,7 @@ const UpdateSubscriptionModal: React.FC<UpdateSubscriptionModalProps> = ({
 
   const onSubmit = async (values: any) => {
     const formattedValues = {
-      price: Number(values.price),
+      price: Number(values?.price),
     };
 
     const res = await tryCatchWrapper(

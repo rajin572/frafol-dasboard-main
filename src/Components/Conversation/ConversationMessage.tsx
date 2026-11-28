@@ -33,7 +33,7 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
     refetch,
   } = useGetConversationMessageListQuery(
     selectedConversation?.chat?._id
-      ? { id: selectedConversation.chat?._id, page, limit }
+      ? { id: selectedConversation?.chat?._id, page, limit }
       : undefined,
     {
       skip: !selectedConversation?.chat?._id,
@@ -53,7 +53,7 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
 
   // Scroll to bottom when new messages loaded on first page
   useEffect(() => {
-    if (page === 1 && messages.length > 0) {
+    if (page === 1 && messages?.length > 0) {
       messagesEndRef.current?.scrollIntoView({ behavior: "auto" });
     }
   }, [messages, selectedConversation?.chat?._id, page]);
@@ -67,10 +67,10 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
 
     setMessages((prev) => {
       if (page === 1) {
-        return allMessages.data.data;
+        return allMessages?.data?.data;
       } else {
-        const newMessages = allMessages.data.data.filter(
-          (msg: IMessage) => !prev.some((p) => p._id === msg._id)
+        const newMessages = allMessages?.data?.data?.filter(
+          (msg: IMessage) => !prev?.some((p) => p?._id === msg?._id)
         );
         return [...newMessages, ...prev];
       }
@@ -94,7 +94,7 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
       if (container.scrollTop === 0) {
         if (
           allMessages?.data?.meta?.totalPage &&
-          page < allMessages.data.meta.totalPage
+          page < allMessages?.data?.meta?.totalPage
         ) {
           setPage((prev) => prev + 1);
         }
@@ -111,7 +111,7 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
     setMessages((prev) => {
       // The same message can arrive twice: replace it instead of showing it twice.
       const existing = message?._id
-        ? prev.findIndex((m) => m?._id === message._id)
+        ? prev?.findIndex((m) => m?._id === message?._id)
         : -1;
       if (existing !== -1) {
         const next = [...prev];
@@ -130,27 +130,27 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
     const roomId = selectedConversation?.chat?._id;
     if (!roomId || !socket) return;
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
 
-    const joinRoom = () => socket.emit("join", roomId.toString());
+    const joinRoom = () => socket?.emit("join", roomId.toString());
     joinRoom();
     // After a dropped connection the server forgets the room: join again on every reconnect.
-    socket.on("connect", joinRoom);
-    socket.on(`message_received::${roomId}`, handleMessage);
+    socket?.on("connect", joinRoom);
+    socket?.on(`message_received::${roomId}`, handleMessage);
 
     return () => {
-      socket.off("connect", joinRoom);
-      socket.off(`message_received::${roomId}`, handleMessage);
-      socket.emit("leave", roomId);
+      socket?.off("connect", joinRoom);
+      socket?.off(`message_received::${roomId}`, handleMessage);
+      socket?.emit("leave", roomId);
     };
   }, [socket, selectedConversation?.chat?._id, handleMessage]);
 
   const convertnewMessageFirst = [...messages].sort(
     (a: IMessage, b: IMessage) =>
-      new Date(a.createdAt || (a as any).time).getTime() -
-      new Date(b.createdAt || (b as any).time).getTime()
+      new Date(a?.createdAt || (a as any)?.time).getTime() -
+      new Date(b?.createdAt || (b as any)?.time).getTime()
   );
 
   return (
@@ -214,7 +214,7 @@ const ConversationMessage = ({ userData, onlineUsers }: any) => {
                   <div className="mb-7">
                     {convertnewMessageFirst?.map((msg, i) => (
                       <ConversationMessageCard
-                        key={msg._id ?? i}
+                        key={msg?._id ?? i}
                         msg={msg}
                         userData={userData}
                       />

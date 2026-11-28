@@ -131,7 +131,7 @@ const ViewProfessional = ({
               Travel Towns:
             </span>
             <ul className="text-sm sm:text-base lg:text-lg text-base-color mt-1 p-2 bg-gray-100 rounded-md flex items-center flex-wrap gap-3">
-              {currentRecord.travelTowns.map(
+              {currentRecord?.travelTowns?.map(
                 (specialization, index) => (
                   <li
                     key={index}
@@ -153,7 +153,7 @@ const ViewProfessional = ({
               Photographer Specializations:
             </span>
             <ul className="text-sm sm:text-base lg:text-lg text-base-color mt-1 p-2 bg-gray-100 rounded-md">
-              {currentRecord.photographerSpecializations.map(
+              {currentRecord?.photographerSpecializations?.map(
                 (specialization, index) => (
                   <li
                     key={index}
@@ -174,7 +174,7 @@ const ViewProfessional = ({
               Videographer Specializations:
             </span>
             <ul className="text-sm sm:text-base lg:text-lg text-base-color mt-1 p-2 bg-gray-100 rounded-md">
-              {currentRecord.videographerSpecializations.map(
+              {currentRecord?.videographerSpecializations?.map(
                 (specialization, index) => (
                   <li
                     key={index}
@@ -207,7 +207,7 @@ const ViewProfessional = ({
             </span>
             <span className="text-sm sm:text-base lg:text-lg text-secondary-color mt-1 p-1.5 bg-gray-100 rounded-md font-extrabold">
               {currentRecord
-                ? ` ${currentRecord.minHourlyRate}€ - ${currentRecord.maxHourlyRate}€`
+                ? ` ${currentRecord?.minHourlyRate}€ - ${currentRecord?.maxHourlyRate}€`
                 : "N/A"}
             </span>
           </div>

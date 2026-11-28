@@ -44,7 +44,7 @@ const AllUserTable: React.FC<AllUserTableProps> = ({
       key: "name",
       render: (text: string, record: IUser) => (
         <span>
-          {text} {record.sureName || ""}
+          {text} {record?.sureName || ""}
         </span>
       ),
     },
@@ -71,8 +71,8 @@ const AllUserTable: React.FC<AllUserTableProps> = ({
       key: "photoVideoOrders",
       render: (_: IUser, record: IUser) => {
         const count =
-          (record.photographerSpecializations?.length || 0) +
-          (record.videographerSpecializations?.length || 0);
+          (record?.photographerSpecializations?.length || 0) +
+          (record?.videographerSpecializations?.length || 0);
         return count;
       },
     },

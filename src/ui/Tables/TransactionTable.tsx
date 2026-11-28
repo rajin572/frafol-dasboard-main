@@ -15,6 +15,9 @@ interface TransactionTableProps {
   limit: number;
 }
 
+// A missing amount shows a dash, never an invented number.
+const euro = (value?: number | null) => (value == null ? "—" : `${value.toFixed(2)}€`);
+
 const TransactionTable: React.FC<TransactionTableProps> = ({
   data,
   loading,
@@ -29,26 +32,26 @@ const TransactionTable: React.FC<TransactionTableProps> = ({
       title: "Order ID",
       key: "orderId",
       render: (_: any, record: ITransaction) => {
-        if (record.paymentType === "gear") {
-          return record.orderId || record._id.slice(-8).toUpperCase();
+        if (record?.paymentType === "gear") {
+          return record?.orderId || record?._id?.slice(-8)?.toUpperCase();
         }
         if (
-          record.paymentType === "event" &&
-          record.eventOrderId &&
-          typeof record.eventOrderId !== "string"
+          record?.paymentType === "event" &&
+          record?.eventOrderId &&
+          typeof record?.eventOrderId !== "string"
         ) {
-          return record.eventOrderId.orderId;
+          return record?.eventOrderId?.orderId;
         }
         if (
-          record.paymentType === "workshop" &&
-          record.workshopId &&
-          typeof record.workshopId !== "string" &&
-          record.workshopId.orderId
+          record?.paymentType === "workshop" &&
+          record?.workshopId &&
+          typeof record?.workshopId !== "string" &&
+          record?.workshopId?.orderId
         ) {
           // The workshop order's ID lives on the populated workshop.
-          return record.workshopId.orderId;
+          return record?.workshopId?.orderId;
         }
-        return record._id.slice(-8).toUpperCase();
+        return record?._id?.slice(-8)?.toUpperCase();
       },
     },
     {
@@ -74,31 +77,31 @@ const TransactionTable: React.FC<TransactionTableProps> = ({
       key: "title",
       render: (_: any, record: ITransaction) => {
         if (
-          record.paymentType === "event" &&
-          record.eventOrderId &&
-          typeof record.eventOrderId !== "string"
+          record?.paymentType === "event" &&
+          record?.eventOrderId &&
+          typeof record?.eventOrderId !== "string"
         ) {
           return (
             <p className="line-clamp-1 max-w-[200px]">
-              {record.eventOrderId.title || "—"}
+              {record?.eventOrderId?.title || "—"}
             </p>
           );
         }
-        if (record.paymentType === "gear" && record.gear) {
+        if (record?.paymentType === "gear" && record?.gear) {
           return (
             <p className="line-clamp-1 max-w-[200px]">
-              {record.gear.name || "—"}
+              {record?.gear?.name || "—"}
             </p>
           );
         }
         if (
-          record.paymentType === "workshop" &&
-          record.workshopId &&
-          typeof record.workshopId !== "string"
+          record?.paymentType === "workshop" &&
+          record?.workshopId &&
+          typeof record?.workshopId !== "string"
         ) {
           return (
             <p className="line-clamp-1 max-w-[200px]">
-              {record.workshopId.title || "—"}
+              {record?.workshopId?.title || "—"}
             </p>
           );
         }
@@ -123,25 +126,25 @@ const TransactionTable: React.FC<TransactionTableProps> = ({
       title: "Service Fee",
       key: "serviceFee",
       render: (_: any, record: ITransaction) => {
-        if (record.paymentType === "subscription") return "—";
+        if (record?.paymentType === "subscription") return "—";
         if (
-          record.paymentType === "event" &&
-          record.eventOrderId &&
-          typeof record.eventOrderId !== "string"
+          record?.paymentType === "event" &&
+          record?.eventOrderId &&
+          typeof record?.eventOrderId !== "string"
         ) {
-          const fee = (record.eventOrderId.priceWithServiceFee || 0) - (record.eventOrderId.price || 0);
+          const fee = (record?.eventOrderId?.priceWithServiceFee || 0) - (record?.eventOrderId?.price || 0);
           return `${fee.toFixed(2)}€`;
         }
-        if (record.paymentType === "gear" && record.gear) {
-          return `${record.gear.platformCommission.toFixed(2)}€`;
+        if (record?.paymentType === "gear" && record?.gear) {
+          return euro(record?.gear?.platformCommission);
         }
         if (
-          record.paymentType === "workshop" &&
-          record.workshopId &&
-          typeof record.workshopId !== "string"
+          record?.paymentType === "workshop" &&
+          record?.workshopId &&
+          typeof record?.workshopId !== "string"
         ) {
-          const ws = record.workshopId;
-          const fee = ws.mainPrice - ws.price - ws.vatAmount;
+          const ws = record?.workshopId;
+          const fee = ws?.mainPrice - ws?.price - ws?.vatAmount;
           return `${fee.toFixed(2)}€`;
         }
         return "—";
@@ -152,23 +155,23 @@ const TransactionTable: React.FC<TransactionTableProps> = ({
       key: "amount",
       render: (_: any, record: ITransaction) => {
         if (
-          record.paymentType === "event" &&
-          record.eventOrderId &&
-          typeof record.eventOrderId !== "string"
+          record?.paymentType === "event" &&
+          record?.eventOrderId &&
+          typeof record?.eventOrderId !== "string"
         ) {
-          return `${(record.eventOrderId.totalPrice || 0).toFixed(2)}€`;
+          return euro(record?.eventOrderId?.totalPrice);
         }
-        if (record.paymentType === "gear" && record.gear) {
-          return `${record.gear.mainPrice.toFixed(2)}€`;
+        if (record?.paymentType === "gear" && record?.gear) {
+          return euro(record?.gear?.mainPrice);
         }
         if (
-          record.paymentType === "workshop" &&
-          record.workshopId &&
-          typeof record.workshopId !== "string"
+          record?.paymentType === "workshop" &&
+          record?.workshopId &&
+          typeof record?.workshopId !== "string"
         ) {
-          return `${record.workshopId.mainPrice.toFixed(2)}€`;
+          return euro(record?.workshopId?.mainPrice);
         }
-        return `${(record?.amount || 0).toFixed(2)}€`;
+        return euro(record?.amount);
       },
     },
     {

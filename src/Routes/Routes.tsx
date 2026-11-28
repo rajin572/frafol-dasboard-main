@@ -27,8 +27,8 @@ function AuthRedirect() {
 
 
   useEffect(() => {
-    if (user && user.role) {
-      const basePath = user.role === "super-admin" ? "admin" : user.role;
+    if (user && user?.role) {
+      const basePath = user?.role === "super-admin" ? "admin" : user?.role;
       navigate(`/${basePath}/overview`, { replace: true });
     } else {
       navigate("/sign-in", { replace: true });

@@ -298,7 +298,7 @@ const ViewOrderManagementModal: React.FC<ViewOrderManagementModalProps> = ({
               Invoices
             </h4>
             <InvoiceDownloadButtons
-              orderId={currentRecord.orderId}
+              orderId={currentRecord?.orderId}
               getInvoices={() => buildEventInvoices(currentRecord)}
               showPayment={showPaymentInvoices}
               showFinal={showFinalInvoices}

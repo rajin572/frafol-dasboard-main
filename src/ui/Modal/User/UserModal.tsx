@@ -165,7 +165,7 @@ const UserModal: React.FC<UserModalProps> = ({
                     </span>
                     <span className="text-sm sm:text-base lg:text-lg text-secondary-color mt-1 p-1.5 bg-gray-100 rounded-md font-extrabold">
                       {currentRecord
-                        ? ` ${currentRecord.minHourlyRate}€ - ${currentRecord.maxHourlyRate}€`
+                        ? ` ${currentRecord?.minHourlyRate}€ - ${currentRecord?.maxHourlyRate}€`
                         : "N/A"}
                     </span>
                   </div>

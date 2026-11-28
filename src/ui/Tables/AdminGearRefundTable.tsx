@@ -63,7 +63,7 @@ const AdminGearRefundTable: React.FC<AdminGearRefundTableProps> = ({
         record?.clientId?.bankName ||
         record?.sellerId?.bankName ||
         (typeof record?.paymentId === "object" && record?.paymentId?.paymentMethod
-          ? String(record.paymentId.paymentMethod).toUpperCase()
+          ? String(record?.paymentId?.paymentMethod).toUpperCase()
           : "—"),
     },
     {
@@ -87,23 +87,23 @@ const AdminGearRefundTable: React.FC<AdminGearRefundTableProps> = ({
         const gear = record?.gearMarketplaceId;
         if (gear?.mainPrice !== undefined && gear?.mainPrice !== null) {
           const shipping = gear?.shippingCompany?.price || 0;
-          return `${Number((gear.mainPrice + shipping).toFixed(2))}€`;
+          return `${Number((gear?.mainPrice + shipping).toFixed(2))}€`;
         }
         if (record?.totalPrice !== undefined && record?.totalPrice !== null) {
-          return `${record.totalPrice}€`;
+          return `${record?.totalPrice}€`;
         }
         if (record?.refundAmount !== undefined && record?.refundAmount !== null) {
-          return `${record.refundAmount}€`;
+          return `${record?.refundAmount}€`;
         }
         if (gear?.price !== undefined && gear?.price !== null) {
           const totalAmount =
-            (gear.price || 0) +
-            (gear.totalVatAmount || 0) +
-            (gear.shippingCompany?.price || 0);
+            (gear?.price || 0) +
+            (gear?.totalVatAmount || 0) +
+            (gear?.shippingCompany?.price || 0);
           return `${Number(totalAmount.toFixed(2))}€`;
         }
         if (record?.price !== undefined && record?.price !== null) {
-          return `${record.price}€`;
+          return `${record?.price}€`;
         }
         return "N/A";
       },

@@ -64,10 +64,10 @@ const DashboardLayout = () => {
     if (!userData) return [];
 
     // super-admin sees everything
-    if (userData.role === "super-admin") return adminPaths;
+    if (userData?.role === "super-admin") return adminPaths;
 
-    if (userData.role === "admin") {
-      const allowedRoutes = userData.allowedRoutes ?? [];
+    if (userData?.role === "admin") {
+      const allowedRoutes = userData?.allowedRoutes ?? [];
       const hasAll = allowedRoutes.includes("all");
 
       return adminPaths

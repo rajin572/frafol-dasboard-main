@@ -51,12 +51,12 @@ const ProfessionalApprovalsTable: React.FC<ProfessionalApprovalsTableProps> = ({
       key: "specialization",
       width: 300,
       render: (_: unknown, record: IProfessional) =>
-        record.role === "both"
+        record?.role === "both"
           ? [
             record?.photographerSpecializations?.join(", "),
             record?.videographerSpecializations?.join(", "),
           ].join(" , ")
-          : record.role === "photographer"
+          : record?.role === "photographer"
             ? record?.photographerSpecializations?.join(", ")
             : record?.videographerSpecializations?.join(", "),
     },

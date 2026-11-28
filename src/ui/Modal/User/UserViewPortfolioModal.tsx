@@ -122,7 +122,7 @@ const UserViewPortfolioModal: React.FC<UserViewPortfolioModalProps> = ({
                 className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
               >
                 <h3 className="text-base sm:text-lg lg:text-xl font-semibold">
-                  Banner Images ({currentRecord?.bannerImages.length})
+                  Banner Images ({currentRecord?.bannerImages?.length})
                 </h3>
                 <FiChevronDown
                   className={`text-2xl transition-transform duration-300 ${openSections.banner ? 'transform rotate-180' : ''

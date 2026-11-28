@@ -77,9 +77,9 @@ const AdminGearDeliveryTable: React.FC<AdminGearDeliveryTableProps> = ({
         const gear = record?.gearMarketplaceId;
         if (gear) {
           const total =
-            (gear.price || 0) +
-            (gear.totalVatAmount || 0) +
-            (gear.shippingCompany?.price || 0);
+            (gear?.price || 0) +
+            (gear?.totalVatAmount || 0) +
+            (gear?.shippingCompany?.price || 0);
           return `${total}€`;
         }
         return `${record?.price || 0}€`;

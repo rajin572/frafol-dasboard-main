@@ -61,12 +61,12 @@ const RecentNotification = ({
 
               {activity?.message?.fullName && (
                 <p className="text-sm text-[#555] mt-0.5">
-                  — {activity.message.fullName}
+                  — {activity?.message?.fullName}
                 </p>
               )}
 
               <p className="text-sm text-[#8A8D8E] mt-1">
-                {formatDateTime(activity.createdAt)}
+                {formatDateTime(activity?.createdAt)}
               </p>
             </div>
           </div>

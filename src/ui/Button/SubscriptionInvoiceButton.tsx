@@ -17,7 +17,7 @@ const SubscriptionInvoiceButton: React.FC<{ transaction: ITransaction }> = ({ tr
       const packs: ISubscription[] = data?.data || [];
       await downloadInvoices(
         [buildSubscriptionTransactionInvoice(transaction, packs)],
-        `frafol-choice-invoice-${transaction._id.slice(-8)}.pdf`
+        `frafol-choice-invoice-${transaction?._id?.slice(-8)}.pdf`
       );
     } finally {
       setDownloading(false);

@@ -132,7 +132,7 @@ const AdminAllUsers = () => {
   const handleApproveDeleteReq = async (record: IDeleteAccountRequest) => {
     await tryCatchWrapper(
       approveDeleteReq,
-      { params: record._id },
+      { params: record?._id },
       "Approving..."
     );
   };
@@ -146,7 +146,7 @@ const AdminAllUsers = () => {
     if (!currentDeleteReq) return;
     const res = await tryCatchWrapper(
       rejectDeleteReq,
-      { params: currentDeleteReq._id, body: { reason } },
+      { params: currentDeleteReq?._id, body: { reason } },
       "Rejecting..."
     );
     if (res) {

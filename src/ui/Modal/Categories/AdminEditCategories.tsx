@@ -27,8 +27,8 @@ const AdminEditCategories: React.FC<AdminEditCategoriesProps> = ({
   useEffect(() => {
     if (currentRecord) {
       form.setFieldsValue({
-        title: currentRecord.title,
-        subTitle: currentRecord.subTitle,
+        title: currentRecord?.title,
+        subTitle: currentRecord?.subTitle,
       });
     }
   }, [currentRecord, form]);

@@ -89,7 +89,7 @@ const InvoiceFrafolChoiceFromClientSide = ({
   subscriptionData: any;
   pack: ISubscription;
 }) => {
-  const invoiceNumber = `FC-${pack._id.slice(-8).toUpperCase()}-${new Date().getFullYear()}`;
+  const invoiceNumber = `FC-${pack?._id?.slice(-8)?.toUpperCase()}-${new Date().getFullYear()}`;
   const isCompany = !!(myData?.companyName || myData?.ico);
   const today = new Date().toISOString();
 
@@ -110,7 +110,7 @@ const InvoiceFrafolChoiceFromClientSide = ({
               <Text style={styles.textBold}>Dátum vystavenia / Issue date:</Text> {formatDate(today)}
             </Text>
             <Text style={styles.text}>
-              <Text style={styles.textBold}>Platnosť do / Valid until:</Text> {formatDate(subscriptionData.subscriptionExpiryDate)}
+              <Text style={styles.textBold}>Platnosť do / Valid until:</Text> {formatDate(subscriptionData?.subscriptionExpiryDate)}
             </Text>
           </View>
         </View>
@@ -141,32 +141,32 @@ const InvoiceFrafolChoiceFromClientSide = ({
             <Text style={styles.subHeader}>ODBERATEĽ / SUBSCRIBER</Text>
             <Text style={styles.text}>
               <Text style={styles.textBold}>Meno / Name:</Text>{" "}
-              {[myData?.name, myData?.sureName].filter(Boolean).join(" ") || "—"}
+              {[myData?.name, myData?.sureName].filter(Boolean)?.join(" ") || "—"}
             </Text>
             {isCompany && myData?.companyName && (
               <Text style={styles.text}>
-                <Text style={styles.textBold}>Názov firmy / Company name:</Text> {myData.companyName}
+                <Text style={styles.textBold}>Názov firmy / Company name:</Text> {myData?.companyName}
               </Text>
             )}
             <Text style={styles.text}>
               <Text style={styles.textBold}>Adresa / Address:</Text>{" "}
-              {[myData?.address, myData?.town, myData?.country].filter(Boolean).join(", ") || "—"}
+              {[myData?.address, myData?.town, myData?.country].filter(Boolean)?.join(", ") || "—"}
             </Text>
             {isCompany && (
               <>
                 {myData?.ico && (
                   <Text style={styles.text}>
-                    <Text style={styles.textBold}>IČO / Company ID:</Text> {myData.ico}
+                    <Text style={styles.textBold}>IČO / Company ID:</Text> {myData?.ico}
                   </Text>
                 )}
                 {myData?.dic && (
                   <Text style={styles.text}>
-                    <Text style={styles.textBold}>DIČ / Tax ID:</Text> {myData.dic}
+                    <Text style={styles.textBold}>DIČ / Tax ID:</Text> {myData?.dic}
                   </Text>
                 )}
                 {myData?.ic_dph && (
                   <Text style={styles.text}>
-                    <Text style={styles.textBold}>IČ DPH / VAT ID:</Text> {myData.ic_dph}
+                    <Text style={styles.textBold}>IČ DPH / VAT ID:</Text> {myData?.ic_dph}
                   </Text>
                 )}
               </>
@@ -191,11 +191,11 @@ const InvoiceFrafolChoiceFromClientSide = ({
 
           <View style={styles.tableRow}>
             <Text style={styles.tableCellDark}>
-              {pack.title || "Frafol Choice"} / Subscription ({pack.duration} days)
+              {pack?.title || "Frafol Choice"} / Subscription ({pack?.duration} days)
             </Text>
             <Text style={styles.tableCellDark}>1 ks/pc</Text>
-            <Text style={styles.tableCellDark}>€{pack.price.toFixed(2)}</Text>
-            <Text style={styles.tableCellDark}>€{pack.price.toFixed(2)}</Text>
+            <Text style={styles.tableCellDark}>€{pack?.price?.toFixed(2)}</Text>
+            <Text style={styles.tableCellDark}>€{pack?.price?.toFixed(2)}</Text>
           </View>
         </View>
 
@@ -204,7 +204,7 @@ const InvoiceFrafolChoiceFromClientSide = ({
           <Text style={{ ...styles.text, marginBottom: 5 }}>
             <Text style={{ fontWeight: "bold", color: "#000000" }}>MEDZISÚČET / </Text>
             <Text style={{ fontWeight: "bold", color: "#ad2b08" }}>SUBTOTAL: </Text>
-            <Text style={{ fontWeight: "bold", color: "#ad2b08" }}>€{pack.price.toFixed(2)}</Text>
+            <Text style={{ fontWeight: "bold", color: "#ad2b08" }}>€{pack?.price?.toFixed(2)}</Text>
           </Text>
           <Text style={{ ...styles.text, marginBottom: 5 }}>
             <Text style={{ fontWeight: "bold", color: "#000000" }}>DPH (0%) / </Text>
@@ -225,7 +225,7 @@ const InvoiceFrafolChoiceFromClientSide = ({
             }}
           >
             <Text>SPOLU / TOTAL: </Text>
-            <Text>€{pack.price.toFixed(2)}</Text>
+            <Text>€{pack?.price?.toFixed(2)}</Text>
           </Text>
         </View>
 

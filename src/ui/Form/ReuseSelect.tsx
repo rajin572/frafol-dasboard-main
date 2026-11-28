@@ -66,9 +66,9 @@ const ReuseSelect = ({
           defaultValue={value}
           onChange={onChange}
         >
-          {options.map((option) => (
-            <Option key={option.value} value={option.value}>
-              {option.label}
+          {options?.map((option) => (
+            <Option key={option?.value} value={option?.value}>
+              {option?.label}
             </Option>
           ))}
         </Select>

@@ -84,7 +84,7 @@ const UpdateFAQ: React.FC<UpdateFAQProps> = ({
                     <p className="text-base-color text-xl font-medium">{`Question`}</p>
                     <Form.Item
                       name="question"
-                      initialValue={currentRecord.question}
+                      initialValue={currentRecord?.question}
                       rules={[
                         {
                           required: true,
@@ -104,7 +104,7 @@ const UpdateFAQ: React.FC<UpdateFAQProps> = ({
                     </p>
                     <Form.Item
                       name="answer"
-                      initialValue={currentRecord.answer}
+                      initialValue={currentRecord?.answer}
                       rules={[
                         {
                           required: true,

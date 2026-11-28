@@ -56,7 +56,7 @@ const AdminWorkshopManagement = () => {
     const res = await tryCatchWrapper(
       deleteWorkshop,
       {
-        params: data._id,
+        params: data?._id,
       },
       "Deleting workshop..."
     );

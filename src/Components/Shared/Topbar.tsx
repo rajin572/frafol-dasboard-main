@@ -65,11 +65,11 @@ const Topbar = ({ collapsed, setCollapsed }: any) => {
         </div>
       ) : (
         // Ensure allNotifications is an array before iterating
-        Array.isArray(allNotifications) && allNotifications.length > 0 ? (
+        Array.isArray(allNotifications) && allNotifications?.length > 0 ? (
           [...allNotifications] // Create a shallow copy
-            .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()) // Sort
-            .slice(0, 6) // Slice the top 6 notifications
-            .map((notification) => (
+            .sort((a, b) => new Date(b?.createdAt).getTime() - new Date(a?.createdAt).getTime()) // Sort
+            ?.slice(0, 6) // Slice the top 6 notifications
+            ?.map((notification) => (
               <div className="test-start" key={notification?._id}>
                 <div className="flex gap-2">
                   <BellFilled className="!text-secondary-color " />
@@ -124,14 +124,14 @@ const Topbar = ({ collapsed, setCollapsed }: any) => {
   useEffect(() => {
     if (!socket) return;
 
-    if (!socket.connected) {
-      socket.connect();
+    if (!socket?.connected) {
+      socket?.connect();
     }
 
-    socket.on(`notification`, handleNotification);
+    socket?.on(`notification`, handleNotification);
 
     return () => {
-      socket.off(`notification`, handleNotification);
+      socket?.off(`notification`, handleNotification);
     };
   }, [socket, handleNotification]);
 

@@ -40,7 +40,7 @@ const SendEmailToSubsModal: React.FC<SendEmailToSubsModalProps> = ({
     const onSubmit = async (values: any) => {
         const data = {
             emails: selectedEmails.includes("all")
-                ? currentRecord?.map((data: any) => data.email)
+                ? currentRecord?.map((data: any) => data?.email)
                 : selectedEmails,
             additionalEmails: values?.additionalEmails || [],
         };
@@ -74,8 +74,8 @@ const SendEmailToSubsModal: React.FC<SendEmailToSubsModalProps> = ({
             disabled: selectedEmails.length > 0 && !selectedEmails.includes("all"),
         },
         ...(currentRecord?.map((data: any) => ({
-            value: data.email,
-            label: data.email,
+            value: data?.email,
+            label: data?.email,
             disabled: selectedEmails.includes("all"), // disable when ALL selected
         })) || [])
     ];
