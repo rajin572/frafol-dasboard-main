@@ -116,8 +116,14 @@ const ConversationChatList = ({ userData, onlineUsers }: any) => {
 
   const filteredConversations = useMemo(() => {
     return chatList?.slice()?.sort((a: any, b: any) => {
-      const dateA = new Date(a?.lastMessageCreatedAt || 0).getTime();
-      const dateB = new Date(b?.lastMessageCreatedAt || 0).getTime();
+      // A conversation with no message yet has no lastMessageCreatedAt: sort it by when it was
+      // created / last updated, otherwise a brand-new conversation sinks to the bottom.
+      const dateA = new Date(
+        a?.lastMessageCreatedAt || a?.chat?.updatedAt || a?.chat?.createdAt || 0
+      ).getTime();
+      const dateB = new Date(
+        b?.lastMessageCreatedAt || b?.chat?.updatedAt || b?.chat?.createdAt || 0
+      ).getTime();
       return dateB - dateA;
     });
   }, [chatList]);

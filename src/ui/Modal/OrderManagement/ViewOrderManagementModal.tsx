@@ -147,7 +147,8 @@ const ViewOrderManagementModal: React.FC<ViewOrderManagementModalProps> = ({
             />
             <div>
               <p className="font-bold text-base">
-                {currentRecord?.serviceProviderId?.name}
+                {currentRecord?.serviceProviderId?.companyName ||
+                  currentRecord?.serviceProviderId?.name}
               </p>
               <p className="text-sm text-gray-600">
                 {" "}

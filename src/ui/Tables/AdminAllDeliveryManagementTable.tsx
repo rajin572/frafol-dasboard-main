@@ -69,8 +69,11 @@ const AdminAllDeliveryManagementTable: React.FC<
       title: "Delivery Date",
       dataIndex: "deliveryDate",
       key: "deliveryDate",
-      render: (date: string) =>
-        date ? new Date(date).toLocaleDateString() : "N/A",
+      // The day the client confirmed the order as delivered (not the agreed delivery deadline).
+      render: (_: unknown, record: IDeliveryManagement) =>
+        record?.statusTimestamps?.deliveredAt
+          ? new Date(record.statusTimestamps.deliveredAt).toLocaleDateString()
+          : "N/A",
     },
     {
       title: "Delivery Status",

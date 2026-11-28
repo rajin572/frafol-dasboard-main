@@ -58,6 +58,9 @@ const ProfessionalOrderManagementTable: React.FC<
         title: "Photographer/Videographer",
         dataIndex: ["serviceProviderId", "name"],
         key: "serviceProviderId",
+        render: (_: unknown, record: IEventOrder) =>
+          record?.serviceProviderId?.companyName ||
+          record?.serviceProviderId?.name,
       },
       {
         title: "Order Type",
